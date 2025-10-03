@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Go Eats Restaurant - Carrito</title>
+<link rel="stylesheet" href="style.css" /></head>
+<body>
+<div id="cart-alert"></div> 
+<header>
+  <a href="index.html"><img src="https://i.imgur.com/1xmZAuK.png" alt="Go Eats Restaurant logo"></a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="menu.html">Menú</a>
+    <a href="about.html">Sobre nosotros</a>
+    <a href="cart.html">Carrito</a>
+  </nav>
+</header>
+
+<main class="container">
+  <h1 style="color:var(--accent); text-align:center;">Carrito de Compras</h1>
+  <div class="cart-card">
+    <ul id="cart-items"></ul>
+    <div class="total-row">
+      <div>Total</div>
+      <div>$<span id="cart-total">0</span></div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn" onclick="payWhatsApp()">Pedir por WhatsApp</button>
+      <button class="btn secondary" onclick="toggleCardForm()">Pagar con tarjeta</button>
+      <button class="btn secondary" onclick="promptClearCart()">Vaciar carrito</button> 
+    </div>
+
+    <div id="card-form" style="display:none; margin-top:14px;">
+      <h3 style="color:var(--accent); margin-bottom:10px;">Datos de pago</h3>
+      <input type="text" placeholder="Nombre en la tarjeta" style="margin-bottom:12px;">
+      <input type="text" placeholder="Número de tarjeta" style="margin-bottom:12px;">
+      <div class="form-row">
+        <input type="text" id="expiry-date-input" placeholder="MM/AA" maxlength="5">
+        <input type="text" placeholder="CVV" maxlength="4">
+      </div>
+      <div class="form-row" style="margin-top:12px;">
+        <select>
+          <option disabled selected>Departamento</option>
+          <option>Amazonas</option>
+          <option>Antioquia</option>
+          <option>Arauca</option>
+          <option>Atlántico</option>
+          <option>Bolívar</option>
+          <option>Boyacá</option>
+          <option>Caldas</option>
+          <option>Caquetá</option>
+          <option>Casanare</option>
+          <option>Cauca</option>
+          <option>Cesar</option>
+          <option>Chocó</option>
+          <option>Córdoba</option>
+          <option>Cundinamarca</option>
+          <option>Guainía</option>
+          <option>Guaviare</option>
+          <option>Huila</option>
+          <option>La Guajira</option>
+          <option>Magdalena</option>
+          <option>Meta</option>
+          <option>Nariño</option>
+          <option>Norte de Santander</option>
+          <option>Putumayo</option>
+          <option>Quindío</option>
+          <option>Risaralda</option>
+          <option>San Andrés y Providencia</option>
+          <option>Santander</option>
+          <option>Sucre</option>
+          <option>Tolima</option>
+          <option>Valle del Cauca</option>
+          <option>Vaupés</option>
+          <option>Vichada</option>
+        </select>
+        <input placeholder="Código postal" />
+      </div>
+
+      <div class="card-logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" />
+        <img src="https://i.imgur.com/1WERAMn.png" alt="MasterCard" />
+      </div>
+      <button class="btn" style="width:100%; margin-top:15px;" onclick="promptCardNotReady()">Confirmar Pago ($<span id="card-pay-total">0</span>)</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2025 Go Eats Restaurant. Todos los derechos reservados.</p>
+</footer>
+
+<div id="clear-cart-modal-overlay" class="modal-overlay">
+    <div id="clear-cart-modal-content" class="cart-card modal-content">
+        <h3 style="color: var(--accent); margin-bottom: 10px;">Confirmar Acción</h3>
+        <p id="confirmation-message" style="margin-bottom: 20px;">¿Estás seguro de que deseas vaciar completamente el carrito? Esta acción no se puede deshacer.</p>
+        <div style="display: flex; justify-content: space-between; gap: 10px;">
+            <button class="btn secondary" onclick="closeClearCartModal()" style="width: 100%;">Cancelar</button>
+            <button class="btn" id="confirm-action-btn" onclick="performClearCart()" style="width: 100%;">Aceptar</button> 
+        </div>
+    </div>
+</div>
+
+<div id="card-not-ready-modal-overlay" class="modal-overlay">
+    <div class="cart-card modal-content">
+        <h3 style="color: var(--accent); margin-bottom: 10px;">🚧 Pago con Tarjeta en Desarrollo</h3>
+        <p style="margin-bottom: 20px; text-align: center;">Lamentamos el inconveniente. Estamos trabajando para integrar nuestro sistema de pagos con tarjeta de forma segura.</p>
+        <p style="margin-bottom: 20px; font-weight: bold; text-align: center;">Por favor, finaliza tu pedido usando la opción de "Pedir por WhatsApp".</p>
+        <div style="display: flex; justify-content: center;">
+            <button class="btn" onclick="closeCardNotReadyModal()" style="width: 100%; max-width: 200px;">Entendido</button> 
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

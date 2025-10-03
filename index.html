@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Go Eats Restaurant - Inicio</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="cart-alert">✔️ Agregado al carrito</div>
+<header>
+  <a href="index.html"><img src="https://i.imgur.com/1xmZAuK.png" alt="Go Eats Restaurant logo"></a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="menu.html">Menú</a>
+    <a href="about.html">Sobre nosotros</a>
+    <a href="cart.html">Carrito</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Go Eats Restaurant</h1>
+      <p>Comida rápida, deliciosa y lista cuando tú quieras. Pedidos rápidos, experiencia digital moderna.</p>
+      <div style="margin-top:14px;">
+        <button class="btn btn-elevate" onclick="window.location='menu.html'">Ver Menú</button>
+        <button class="btn secondary btn-elevate" onclick="window.location='cart.html'">Ver Carrito</button>
+      </div>
+      <div style="margin-top:16px; color:#cfcfcf; font-size:14px;">
+        <strong>Promociones:</strong> 🍔 2x1 Hamburguesa Clásica (martes) • 🍕 15% OFF Pizza Pepperoni (miércoles)
+      </div>
+    </div>
+    <div class="promo-card">
+      <h3 style="margin-bottom:6px; color:var(--accent)">Oferta del día</h3>
+      <p style="color:#ddd; margin-bottom:10px;">Combo: Hamburguesa Clásica + Papas + bebida — $20.000</p>
+      <img src="https://i.imgur.com/rnHaRmB.png" alt="Combo" style="height:140px; display:block; margin:0 auto 8px;" />
+      <button class="btn btn-elevate" onclick="addToCart('Combo: Hamburguesa Clásica + Papas + bebida', 20000, 'https://i.imgur.com/rnHaRmB.png')">Pedir ahora</button>
+    </div>
+  </section>
+
+  <section style="margin-top:20px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="cart-card">
+        <h3 style="color:var(--accent); margin-bottom:8px;">Tu carrito (rápido)</h3>
+        <div id="mini-cart"></div>
+        <div style="margin-top:10px;"><button class="btn btn-elevate" onclick="window.location='cart.html'">Ir al carrito</button></div>
+      </div>
+      <div class="cart-card">
+        <h3 style="color:var(--accent); margin-bottom:8px;">Contacto</h3>
+        <p style="color:#ddd; font-size:16px; margin-top:5px;">Correo: 
+          <a href="mailto:goeatsrestaurant@gmail.com" style="color:white; text-decoration:none;">
+            <strong>goeatsrestaurant@gmail.com</strong>
+          </a>
+        </p>
+        <p style="color:#ddd; font-size:16px; margin-top:5px;">Horario: Lun - Dom, 11:00 AM - 10:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>&copy; 2025 Go Eats Restaurant</footer>
+<script src="script.js"></script>
+</body>
+</html>
